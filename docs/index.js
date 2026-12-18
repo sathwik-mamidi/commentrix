@@ -1,3 +1,6 @@
+// Mark the document so reveal styles only apply when scripts run.
+document.documentElement.classList.add("js");
+
 const header = document.querySelector(".site-header");
 
 function updateHeader() {
@@ -5,20 +8,17 @@ function updateHeader() {
     return;
   }
 
+  // Legal pages ship with the solid header and keep it.
+  if (header.dataset.solid === undefined) {
+    header.dataset.solid = String(header.classList.contains("scrolled"));
+  }
+
+  if (header.dataset.solid === "true") {
+    return;
+  }
+
   header.classList.toggle("scrolled", window.scrollY > 24);
 }
-
-document.querySelectorAll('a[href^="#"]').forEach((link) => {
-  link.addEventListener("click", (event) => {
-    const target = document.querySelector(link.getAttribute("href"));
-    if (!target) {
-      return;
-    }
-
-    event.preventDefault();
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
-  });
-});
 
 window.addEventListener("scroll", updateHeader, { passive: true });
 updateHeader();
@@ -40,7 +40,7 @@ if ("IntersectionObserver" in window && revealTargets.length) {
         }
       });
     },
-    { threshold: 0.15, rootMargin: "0px 0px -8% 0px" }
+    { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
   );
 
   revealTargets.forEach((target) => observer.observe(target));
@@ -69,6 +69,9 @@ if (videoFrame && audioToggle && window.Vimeo) {
       await player.setMuted(!unmuted);
       if (unmuted) {
         await player.setVolume(1);
+        if (window.posthog && typeof window.posthog.capture === "function") {
+          window.posthog.capture("demo_audio_enabled");
+        }
       }
     } catch (error) {
       unmuted = false;
