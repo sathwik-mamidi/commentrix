@@ -4,8 +4,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Commentrix was a sunset AI sports commentary experiment for generating voice commentary from sports video.">
+  <meta name="description" content="Commentrix was an AI sports commentary experiment: it sampled game footage, wrote timestamped play-by-play with Gemini, voiced it with ElevenLabs, and exported video with subtitles. The project is sunset; this is its archive.">
   <title>Commentrix - AI Sports Commentary Archive</title>
+  <link rel="canonical" href="https://commentrixai.com/">
+  <meta name="theme-color" content="#0b0d0c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Commentrix">
+  <meta property="og:url" content="https://commentrixai.com/">
+  <meta property="og:title" content="Commentrix — play-by-play, written from the footage">
+  <meta property="og:description" content="A sunset AI sports commentary experiment. Watch the demo reel and read how the prototype worked.">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,11 +23,14 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#archive">Skip to content</a>
+
   <header class="site-header">
     <nav class="nav-shell" aria-label="Primary navigation">
       <a class="brand" href="#top">Commentrix</a>
       <div class="nav-links">
-        <a href="#archive">Archive</a>
+        <a href="#archive">Pipeline</a>
+        <a href="#rundown">Rundown</a>
         <a href="#mvp">MVP</a>
         <a href="#status">Status</a>
         <a href="#faq">FAQ</a>
@@ -40,20 +51,6 @@
       <div class="hero-overlay"></div>
       <div class="hero-grain" aria-hidden="true"></div>
 
-      <button type="button" id="audio-toggle" class="audio-toggle" aria-pressed="false">
-        <svg class="icon icon-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polygon points="4 9 8 9 12 5 12 19 8 15 4 15 4 9"></polygon>
-          <line x1="17" y1="9" x2="22" y2="14"></line>
-          <line x1="22" y1="9" x2="17" y2="14"></line>
-        </svg>
-        <svg class="icon icon-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polygon points="4 9 8 9 12 5 12 19 8 15 4 15 4 9"></polygon>
-          <path d="M16 8a5 5 0 0 1 0 8"></path>
-          <path d="M18.5 5.5a9 9 0 0 1 0 13"></path>
-        </svg>
-        <span class="audio-toggle__label">Turn on commentary audio</span>
-      </button>
-
       <div class="hero-content">
         <div class="lower-third">
           <span class="tally" aria-hidden="true"></span>
@@ -61,71 +58,193 @@
           <span class="lower-third__divider" aria-hidden="true">/</span>
           <span class="lower-third__tag">Sunset archive</span>
         </div>
-        <h1>Commentrix</h1>
+        <h1>Play-by-play, written <span>from the footage.</span></h1>
         <p class="hero-copy">
-          Commentrix watched game film, wrote play-by-play commentary, and voiced it in real broadcaster style —
-          an AI sports-commentary experiment that's now off the air.
+          Commentrix watched game film, wrote timestamped commentary for the moments that mattered, and
+          voiced it over the video. It was an AI sports-commentary experiment, and it&rsquo;s now off the air.
         </p>
         <div class="hero-actions">
-          <a class="button primary" href="#archive">View the archive</a>
-          <a class="button secondary" href="#mvp">Read MVP notes</a>
+          <a class="button primary" href="#archive">See how it worked</a>
+          <button type="button" id="audio-toggle" class="button secondary audio-toggle" aria-pressed="false">
+            <svg class="icon icon-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="4 9 8 9 12 5 12 19 8 15 4 15 4 9"></polygon>
+              <line x1="17" y1="9" x2="22" y2="14"></line>
+              <line x1="22" y1="9" x2="17" y2="14"></line>
+            </svg>
+            <svg class="icon icon-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="4 9 8 9 12 5 12 19 8 15 4 15 4 9"></polygon>
+              <path d="M16 8a5 5 0 0 1 0 8"></path>
+              <path d="M18.5 5.5a9 9 0 0 1 0 13"></path>
+            </svg>
+            <span class="audio-toggle__label">Turn on commentary audio</span>
+          </button>
         </div>
+        <p class="hero-note">Playing behind this text: the original demo reel.</p>
       </div>
     </section>
 
+    <div class="spec-bar" aria-label="Prototype at a glance">
+      <dl>
+        <div><dt>Sampling</dt><dd>~1 frame / sec</dd></div>
+        <div><dt>Segment</dt><dd>30 seconds</dd></div>
+        <div><dt>Vision + writing</dt><dd>Gemini</dd></div>
+        <div><dt>Voice</dt><dd>ElevenLabs</dd></div>
+        <div><dt>Output</dt><dd>MP4 + SRT</dd></div>
+      </dl>
+    </div>
+
     <section id="archive" class="section" data-reveal>
       <div class="section-heading">
-        <p class="eyebrow">Reel — what it explored</p>
-        <h2>Automated commentary for sports video</h2>
+        <p class="eyebrow">Reel 01 — the signal chain</p>
+        <h2>From raw footage to a called game</h2>
         <p>
-          Commentrix tested whether a video model could spot the moments that matter, write commentary for them,
-          and hand back a voice track that lines up with the footage.
+          Commentrix tested whether a multimodal model could spot the moments that matter, write commentary
+          for them, and hand back a voice track that lines up with the picture.
         </p>
       </div>
 
-      <div class="signal-chain">
-        <article class="chain-card" data-reveal>
+      <ol class="signal-chain">
+        <li class="chain-card" data-reveal>
           <div class="chain-card__head">
             <span class="chain-card__ch">Ch.1</span>
-            <span class="card-kicker">Capture</span>
+            <span class="card-kicker">Sample</span>
           </div>
-          <h3>Frame-by-frame vision</h3>
-          <p>Sampled the video in sequence and sent the frames to Gemini for context-aware analysis of the play.</p>
-        </article>
-        <article class="chain-card" data-reveal>
+          <h3>Cut the film into segments</h3>
+          <p>OpenCV reads a local MP4 in 30-second segments and pulls roughly one frame per second.</p>
+        </li>
+        <li class="chain-card" data-reveal>
           <div class="chain-card__head">
             <span class="chain-card__ch">Ch.2</span>
-            <span class="card-kicker">Commentary</span>
+            <span class="card-kicker">Call</span>
           </div>
-          <h3>Synthetic narration</h3>
-          <p>Turned the selected commentary lines into spoken audio with ElevenLabs voice synthesis.</p>
-        </article>
-        <article class="chain-card" data-reveal>
+          <h3>Write the play-by-play</h3>
+          <p>Gemini sees the frames and returns short lines, each tagged with the frame where it should start. It&rsquo;s told to leave pauses and not invent what isn&rsquo;t visible.</p>
+        </li>
+        <li class="chain-card" data-reveal>
           <div class="chain-card__head">
             <span class="chain-card__ch">Ch.3</span>
-            <span class="card-kicker">Broadcast</span>
+            <span class="card-kicker">Voice</span>
           </div>
-          <h3>Video and subtitles</h3>
-          <p>Rendered a final video track with an SRT file that keeps commentary in sync with the source footage.</p>
-        </article>
+          <h3>Speak the lines</h3>
+          <p>ElevenLabs turns each line into speech, a few requests at a time.</p>
+        </li>
+        <li class="chain-card" data-reveal>
+          <div class="chain-card__head">
+            <span class="chain-card__ch">Ch.4</span>
+            <span class="card-kicker">Mix</span>
+          </div>
+          <h3>Place them on the timeline</h3>
+          <p>pydub drops every clip at its timestamp to build one commentary track the length of the video.</p>
+        </li>
+        <li class="chain-card" data-reveal>
+          <div class="chain-card__head">
+            <span class="chain-card__ch">Ch.5</span>
+            <span class="card-kicker">Export</span>
+          </div>
+          <h3>Render video and subtitles</h3>
+          <p>FFmpeg lays the track over the untouched picture and writes an MP4 plus a matching SRT file.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="rundown" class="section rundown" data-reveal>
+      <div class="section-heading">
+        <p class="eyebrow">Reel 02 — the rundown</p>
+        <h2>What the model handed back</h2>
+        <p>
+          Each line carries a frame number. At one frame a second, that number is also the second it should
+          be spoken. The lines below are examples written to show the format, not output from a real match.
+        </p>
+      </div>
+
+      <div class="rundown-grid">
+        <figure class="monitor">
+          <figcaption><span class="tally tally--amber" aria-hidden="true"></span>Model output <em>example</em></figcaption>
+          <pre><b>[2]</b>  Quick ball out to the wing.
+<b>[7]</b>  He cuts inside, shapes to shoot...
+<b>[9]</b>  Saved! Strong hands from the keeper.
+<b>[16]</b> Corner coming in now.
+<b>[21]</b> Cleared at the near post.</pre>
+        </figure>
+
+        <div class="rundown-arrow" aria-hidden="true">
+          <span>voice + timeline</span>
+        </div>
+
+        <figure class="monitor">
+          <figcaption><span class="tally tally--turf" aria-hidden="true"></span>output.srt <em>example</em></figcaption>
+          <pre><i>1</i>
+<b>00:00:02,000 --> 00:00:03,900</b>
+Quick ball out to the wing.
+
+<i>2</i>
+<b>00:00:07,000 --> 00:00:09,000</b>
+He cuts inside, shapes to shoot...
+
+<i>3</i>
+<b>00:00:09,000 --> 00:00:11,400</b>
+Saved! Strong hands from the keeper.</pre>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" data-reveal>
+      <div class="section-heading">
+        <p class="eyebrow">Reel 03 — the tape doesn&rsquo;t lie</p>
+        <h2>What it did, and what it didn&rsquo;t</h2>
+      </div>
+      <div class="scorecard">
+        <div class="scorecard__col scorecard__col--did">
+          <h3>Did</h3>
+          <ul>
+            <li>Tied every commentary line to a moment in the footage.</li>
+            <li>Carried the previous segment forward so the call kept its thread.</li>
+            <li>Streamed lines to the browser as they were written.</li>
+            <li>Produced a finished MP4 and an SRT subtitle file.</li>
+          </ul>
+        </div>
+        <div class="scorecard__col scorecard__col--didnt">
+          <h3>Didn&rsquo;t</h3>
+          <ul>
+            <li>Call live broadcasts. It worked through a local video file.</li>
+            <li>Keep the crowd. The commentary track replaced the original audio.</li>
+            <li>Serve the public. One operator, one machine, no accounts or uploads.</li>
+            <li>Become a product. It stopped at a working prototype.</li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <section id="mvp" class="section split-section" data-reveal>
       <div>
-        <p class="eyebrow">Reel — prototype notes</p>
+        <p class="eyebrow">Reel 04 — prototype notes</p>
         <h2>The MVP code stays in the repository</h2>
+        <div class="copy-stack">
+          <p>
+            The FastAPI MVP is kept for reference, but it isn&rsquo;t deployed on this site. The live Cloudflare
+            Pages surface serves only this static landing archive.
+          </p>
+          <p>
+            Running it locally needs Python 3.11 or newer, FFmpeg, your own Gemini key, an ElevenLabs key if
+            you want voice, and a video of your own. Sampled frames go to Gemini and the commentary text goes
+            to ElevenLabs, so check their terms before using private footage.
+          </p>
+          <a class="button secondary" href="https://github.com/sathwik-mamidi/commentrix" target="_blank" rel="noopener">Open the repository</a>
+        </div>
       </div>
-      <div class="copy-stack">
-        <p>
-          The FastAPI MVP is kept for reference, but it isn't deployed on this site. The live Cloudflare Pages
-          surface serves only this static landing archive.
-        </p>
-        <p>
-          Running the MVP locally needs your own API keys and a local input video. Generated videos, subtitles,
-          virtual environments, and environment files are intentionally left out of the public repo.
-        </p>
-      </div>
+      <figure class="monitor monitor--terminal">
+        <figcaption><span class="tally tally--turf" aria-hidden="true"></span>Local run</figcaption>
+        <pre>cd mvp
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+cp .env.example .env
+
+<i># add keys to .env, put a video at public/input.mp4</i>
+python main.py
+
+<i># then open http://127.0.0.1:8000</i></pre>
+      </figure>
     </section>
 
     <section id="status" class="status-band" data-reveal>
@@ -137,7 +256,7 @@
         <p class="eyebrow">Current status</p>
         <h2>Commentrix has been sunset.</h2>
         <p>
-          The project isn't taking on customers, demos, pilots, or support requests anymore. This site stays up as
+          The project isn&rsquo;t taking on customers, demos, pilots, or support requests anymore. This site stays up as
           a public record of the concept and the prototype that ran it.
         </p>
       </div>
@@ -145,13 +264,13 @@
 
     <section id="faq" class="section" data-reveal>
       <div class="section-heading">
-        <p class="eyebrow">Reel — FAQ</p>
+        <p class="eyebrow">Reel 05 — FAQ</p>
         <h2>Common questions</h2>
       </div>
       <div class="faq-list">
         <article>
           <h3>Is Commentrix available to use?</h3>
-          <p>No. Commentrix is a sunset project and isn't offered as a commercial product.</p>
+          <p>No. Commentrix is a sunset project and isn&rsquo;t offered as a commercial product.</p>
         </article>
         <article>
           <h3>What models did the prototype use?</h3>
@@ -160,6 +279,10 @@
         <article>
           <h3>Can the MVP run from this website?</h3>
           <p>No. Cloudflare Pages serves only the static archive in the <code>docs/</code> folder.</p>
+        </article>
+        <article>
+          <h3>Can I reuse the code?</h3>
+          <p>Not without asking. The repository has no open-source license; it&rsquo;s published for reference, so get permission from the owner before reusing it.</p>
         </article>
       </div>
     </section>
